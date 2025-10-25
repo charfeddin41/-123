@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة قواعد اللغة العربية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 900px;
+            width: 100%;
+            padding: 30px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .designer-credit {
+            font-size: 0.9em;
+            color: #667eea;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 25px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .game-section {
+            display: none;
+        }
+        
+        .game-section.active {
+            display: block;
+        }
+        
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 10px;
+            color: white;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .score-item {
+            text-align: center;
+        }
+        
+        .score-item .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .score-item .value {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        .question-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 3px solid #667eea;
+        }
+        
+        .question-text {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .word-display {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 2em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border: 2px dashed #667eea;
+            line-height: 1.5;
+        }
+        
+        .sentence-display {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.5em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border: 2px dashed #667eea;
+            line-height: 1.8;
+        }
+        
+        .input-area {
+            margin-bottom: 20px;
+        }
+        
+        .input-area input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .input-area input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .option-btn {
+            padding: 15px 25px;
+            font-size: 1.1em;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .option-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .option-btn.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+        
+        .option-btn.wrong {
+            background: #f44336;
+            color: white;
+            border-color: #f44336;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .feedback.show {
+            display: block;
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+        
+        .feedback.wrong {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+        
+        .rules-section {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border-right: 5px solid #ffc107;
+        }
+        
+        .rules-section h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .rules-section ul {
+            list-style-position: inside;
+            color: #856404;
+            line-height: 1.8;
+        }
+        
+        .rules-section li {
+            margin-bottom: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .tab {
+                min-width: 150px;
+                padding: 12px 20px;
+                font-size: 1em;
+            }
+            
+            .word-display {
+                font-size: 1.5em;
+            }
+            
+            .sentence-display {
+                font-size: 1.2em;
+            }
+            
+            .question-text {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎮 لعبة قواعد اللغة العربية</h1>
+            <p>تعلم واستمتع مع جمع المذكر السالم وحروف الاستقبال</p>
+            <p class="designer-credit">من تصميم الأستاذ بن وارث شرف الدين</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab(1)">جمع المذكر السالم</button>
+            <button class="tab" onclick="switchTab(2)">حروف الاستقبال</button>
+        </div>
+        
+        <div class="score-board">
+            <div class="score-item">
+                <div class="label">النقاط</div>
+                <div class="value" id="score">0</div>
+            </div>
+            <div class="score-item">
+                <div class="label">الإجابات الصحيحة</div>
+                <div class="value" id="correct">0</div>
+            </div>
+            <div class="score-item">
+                <div class="label">السؤال</div>
+                <div class="value" id="question-num">1</div>
+            </div>
+        </div>
+        
+        <!-- Game 1: جمع المذكر السالم -->
+        <div id="game1" class="game-section active">
+            <div class="question-card">
+                <div class="question-text" id="game1-question">حول الكلمة التالية:</div>
+                <div class="word-display" id="game1-word">مُعَلِّمٌ</div>
+                <div class="input-area">
+                    <input type="text" id="game1-input" placeholder="اكتب الإجابة هنا">
+                </div>
+                <button class="submit-btn" onclick="checkGame1Answer()">تحقق من الإجابة</button>
+                <div class="feedback" id="game1-feedback"></div>
+            </div>
+        </div>
+        
+        <!-- Game 2: حروف الاستقبال -->
+        <div id="game2" class="game-section">
+            <div class="question-card">
+                <div class="question-text">أكمل الجملة بحرف الاستقبال المناسب:</div>
+                <div class="sentence-display" id="game2-sentence">أَحْمَدُ ... يَذْهَبُ إِلَى الْمَدْرَسَةِ</div>
+                <div class="options" id="game2-options">
+                    <button class="option-btn" onclick="checkGame2Answer('س')">س + الفعل (مستقبل قريب)</button>
+                    <button class="option-btn" onclick="checkGame2Answer('سوف')">سوف + الفعل (مستقبل بعيد)</button>
+                </div>
+                <div class="feedback" id="game2-feedback"></div>
+            </div>
+        </div>
+        
+        <!-- Rules Section -->
+        <div class="rules-section">
+            <h3>📚 القواعد المهمة:</h3>
+            <div id="rules-content">
+                <ul>
+                    <li><strong>جمع المذكر السالم:</strong> يُجمع بإضافة (ون) في حالة الرفع أو (ين) في حالتي النصب والجر</li>
+                    <li><strong>مثال:</strong> مُعَلِّمٌ → مُعَلِّمُونَ (رفع) / مُعَلِّمِينَ (نصب وجر)</li>
+                    <li><strong>شروطه:</strong> أن يكون علماً لمذكر عاقل أو صفة لمذكر عاقل</li>
+                    <li><strong>يُحذف نون الجمع:</strong> عند الإضافة (مُعَلِّمُو الْمَدْرَسَةِ)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentTab = 1;
+        let score = 0;
+        let correct = 0;
+        let questionNum = 1;
+        
+        // Game 1 Data - جمع المذكر السالم
+        const game1Questions = [
+            { word: 'مُعَلِّمٌ', type: 'singular', answer: 'مُعَلِّمُونَ', answerAlt: 'مُعَلِّمِينَ' },
+            { word: 'مُهَنْدِسُونَ', type: 'plural', answer: 'مُهَنْدِسٌ' },
+            { word: 'طَالِبٌ', type: 'singular', answer: 'طَالِبُونَ', answerAlt: 'طَالِبِينَ' },
+            { word: 'عَامِلِينَ', type: 'plural', answer: 'عَامِلٌ' },
+            { word: 'مُسْلِمٌ', type: 'singular', answer: 'مُسْلِمُونَ', answerAlt: 'مُسْلِمِينَ' },
+            { word: 'نَاجِحُونَ', type: 'plural', answer: 'نَاجِحٌ' },
+            { word: 'كَاتِبٌ', type: 'singular', answer: 'كَاتِبُونَ', answerAlt: 'كَاتِبِينَ' },
+            { word: 'لَاعِبِينَ', type: 'plural', answer: 'لَاعِبٌ' },
+            { word: 'طَبِيبٌ', type: 'singular', answer: 'أَطِبَّاءُ', answerAlt: 'طَبِيبُونَ' },
+            { word: 'مُدَرِّسُونَ', type: 'plural', answer: 'مُدَرِّسٌ' },
+            { word: 'صَادِقٌ', type: 'singular', answer: 'صَادِقُونَ', answerAlt: 'صَادِقِينَ' },
+            { word: 'مُؤْمِنِينَ', type: 'plural', answer: 'مُؤْمِنٌ' },
+            { word: 'حَافِظٌ', type: 'singular', answer: 'حَافِظُونَ', answerAlt: 'حَافِظِينَ' },
+            { word: 'مُجْتَهِدُونَ', type: 'plural', answer: 'مُجْتَهِدٌ' },
+            { word: 'شَاعِرٌ', type: 'singular', answer: 'شُعَرَاءُ', answerAlt: 'شَاعِرُونَ' },
+            { word: 'مُتَفَوِّقِينَ', type: 'plural', answer: 'مُتَفَوِّقٌ' },
+            { word: 'عَالِمٌ', type: 'singular', answer: 'عُلَمَاءُ', answerAlt: 'عَالِمُونَ' },
+            { word: 'مُخْلِصُونَ', type: 'plural', answer: 'مُخْلِصٌ' },
+            { word: 'قَارِئٌ', type: 'singular', answer: 'قَارِئُونَ', answerAlt: 'قَارِئِينَ' },
+            { word: 'مُتَعَلِّمِينَ', type: 'plural', answer: 'مُتَعَلِّمٌ' },
+            { word: 'مُؤَدِّبٌ', type: 'singular', answer: 'مُؤَدِّبُونَ', answerAlt: 'مُؤَدِّبِينَ' },
+            { word: 'مُحَاسِبُونَ', type: 'plural', answer: 'مُحَاسِبٌ' },
+            { word: 'مُهَذَّبٌ', type: 'singular', answer: 'مُهَذَّبُونَ', answerAlt: 'مُهَذَّبِينَ' },
+            { word: 'مُتَرْجِمِينَ', type: 'plural', answer: 'مُتَرْجِمٌ' },
+            { word: 'مُصَمِّمٌ', type: 'singular', answer: 'مُصَمِّمُونَ', answerAlt: 'مُصَمِّمِينَ' }
+        ];
+        
+        // Game 2 Data - حروف الاستقبال
+        const game2Questions = [
+            // المستقبل القريب (س)
+            { sentence: 'أَحْمَدُ ... يَذْهَبُ إِلَى الْمَدْرَسَةِ بَعْدَ قَلِيلٍ', verb: 'يَذْهَبُ', prefix: 'س', answer: 'أَحْمَدُ سَيَذْهَبُ إِلَى الْمَدْرَسَةِ بَعْدَ قَلِيلٍ', prefixType: 'س', timeType: 'قريب' },
+            { sentence: 'فَاطِمَةُ ... تَلْعَبُ فِي الْحَدِيقَةِ هَذَا الْمَسَاءَ', verb: 'تَلْعَبُ', prefix: 'س', answer: 'فَاطِمَةُ سَتَلْعَبُ فِي الْحَدِيقَةِ هَذَا الْمَسَاءَ', prefixType: 'س', timeType: 'قريب' },
+            { sentence: 'نَحْنُ ... نُصَلِّي الْمَغْرِبَ عِنْدَ الْغُرُوبِ', verb: 'نُصَلِّي', prefix: 'س', answer: 'نَحْنُ سَنُصَلِّي الْمَغْرِبَ عِنْدَ الْغُرُوبِ', prefixType: 'س', timeType: 'قريب' },
+            { sentence: 'هِنْدٌ ... تَقْرَأُ الْكِتَابَ غَداً', verb: 'تَقْرَأُ', prefix: 'س', answer: 'هِنْدٌ سَتَقْرَأُ الْكِتَابَ غَداً', prefixType: 'س', timeType: 'قريب' },
+            { sentence: 'أَنْتَ ... تَنْجَحُ فِي الِامْتِحَانِ إِنْ شَاءَ اللهُ', verb: 'تَنْجَحُ', prefix: 'س', answer: 'أَنْتَ سَتَنْجَحُ فِي الِامْتِحَانِ إِنْ شَاءَ اللهُ', prefixType: 'س', timeType: 'قريب' },
+            { sentence: 'خَالِدٌ ... يَحْفَظُ الْآيَةَ بَعْدَ الْعَصْرِ', verb: 'يَحْفَظُ', prefix: 'س', answer: 'خَالِدٌ سَيَحْفَظُ الْآيَةَ بَعْدَ الْعَصْرِ', prefixType: 'س', timeType: 'قريب' },
+            { sentence: 'مَرْيَمُ ... تُسَاعِدُ أُمَّهَا فِي الطَّبْخِ اليَوْمَ', verb: 'تُسَاعِدُ', prefix: 'س', answer: 'مَرْيَمُ سَتُسَاعِدُ أُمَّهَا فِي الطَّبْخِ اليَوْمَ', prefixType: 'س', timeType: 'قريب' },
+            { sentence: 'أَنْتُمْ ... تَزُورُونَ الْجَدَّ يَوْمَ الْجُمُعَةِ', verb: 'تَزُورُونَ', prefix: 'س', answer: 'أَنْتُمْ سَتَزُورُونَ الْجَدَّ يَوْمَ الْجُمُعَةِ', prefixType: 'س', timeType: 'قريب' },
+            { sentence: 'زَيْنَبُ ... تَطْبُخُ الطَّعَامَ بَعْدَ سَاعَةٍ', verb: 'تَطْبُخُ', prefix: 'س', answer: 'زَيْنَبُ سَتَطْبُخُ الطَّعَامَ بَعْدَ سَاعَةٍ', prefixType: 'س', timeType: 'قريب' },
+            { sentence: 'أَنْتِ ... تَدْرُسِينَ الدَّرْسَ هَذِهِ اللَّيْلَةَ', verb: 'تَدْرُسِينَ', prefix: 'س', answer: 'أَنْتِ سَتَدْرُسِينَ الدَّرْسَ هَذِهِ اللَّيْلَةَ', prefixType: 'س', timeType: 'قريب' },
+            
+            // المستقبل البعيد (سوف)
+            { sentence: 'الطُّلَّابُ ... يَتَخَرَّجُونَ مِنَ الْجَامِعَةِ بَعْدَ أَرْبَعِ سَنَوَاتٍ', verb: 'يَتَخَرَّجُونَ', prefix: 'سوف', answer: 'الطُّلَّابُ سَوْفَ يَتَخَرَّجُونَ مِنَ الْجَامِعَةِ بَعْدَ أَرْبَعِ سَنَوَاتٍ', prefixType: 'سوف', timeType: 'بعيد' },
+            { sentence: 'الْمُعَلِّمُ ... يَتَقَاعَدُ بَعْدَ عِشْرِينَ عَاماً', verb: 'يَتَقَاعَدُ', prefix: 'سوف', answer: 'الْمُعَلِّمُ سَوْفَ يَتَقَاعَدُ بَعْدَ عِشْرِينَ عَاماً', prefixType: 'سوف', timeType: 'بعيد' },
+            { sentence: 'الْعُمَّالُ ... يَبْنُونَ مَدِينَةً جَدِيدَةً فِي الْعَقْدِ الْقَادِمِ', verb: 'يَبْنُونَ', prefix: 'سوف', answer: 'الْعُمَّالُ سَوْفَ يَبْنُونَ مَدِينَةً جَدِيدَةً فِي الْعَقْدِ الْقَادِمِ', prefixType: 'سوف', timeType: 'بعيد' },
+            { sentence: 'الطِّفْلُ ... يَصْبِحُ طَبِيباً عِنْدَمَا يَكْبُرُ', verb: 'يَصْبِحُ', prefix: 'سوف', answer: 'الطِّفْلُ سَوْفَ يَصْبِحُ طَبِيباً عِنْدَمَا يَكْبُرُ', prefixType: 'سوف', timeType: 'بعيد' },
+            { sentence: 'الْبَنَاتُ ... يَدْرُسْنَ الطِّبَّ فِي الْمُسْتَقْبَلِ', verb: 'يَدْرُسْنَ', prefix: 'سوف', answer: 'الْبَنَاتُ سَوْفَ يَدْرُسْنَ الطِّبَّ فِي الْمُسْتَقْبَلِ', prefixType: 'سوف', timeType: 'بعيد' },
+            { sentence: 'الْأَطْفَالُ ... يَعِيشُونَ فِي عَالَمٍ أَفْضَلَ بَعْدَ عُقُودٍ', verb: 'يَعِيشُونَ', prefix: 'سوف', answer: 'الْأَطْفَالُ سَوْفَ يَعِيشُونَ فِي عَالَمٍ أَفْضَلَ بَعْدَ عُقُودٍ', prefixType: 'سوف', timeType: 'بعيد' },
+            { sentence: 'الْمُهَنْدِسُ ... يُصَمِّمُ مَبَانِيَ ذَكِيَّةً فِي الْمُسْتَقْبَلِ', verb: 'يُصَمِّمُ', prefix: 'سوف', answer: 'الْمُهَنْدِسُ سَوْفَ يُصَمِّمُ مَبَانِيَ ذَكِيَّةً فِي الْمُسْتَقْبَلِ', prefixType: 'سوف', timeType: 'بعيد' },
+            { sentence: 'الطَّبِيبُ ... يَكْتَشِفُ عِلَاجاً لِلسَّرَطَانِ يَوْماً مَا', verb: 'يَكْتَشِفُ', prefix: 'سوف', answer: 'الطَّبِيبُ سَوْفَ يَكْتَشِفُ عِلَاجاً لِلسَّرَطَانِ يَوْماً مَا', prefixType: 'سوف', timeType: 'بعيد' },
+            { sentence: 'الْمُزَارِعُ ... يَزْرَعُ نَبَاتَاتٍ فِي الْفَضَاءِ فِي الْقَرْنِ الْقَادِمِ', verb: 'يَزْرَعُ', prefix: 'سوف', answer: 'الْمُزَارِعُ سَوْفَ يَزْرَعُ نَبَاتَاتٍ فِي الْفَضَاءِ فِي الْقَرْنِ الْقَادِمِ', prefixType: 'سوف', timeType: 'بعيد' },
+            { sentence: 'الْعُلَمَاءُ ... يَصِلُونَ إِلَى الْمَرِّيخِ فِي الْعُقُودِ الْقَادِمَةِ', verb: 'يَصِلُونَ', prefix: 'سوف', answer: 'الْعُلَمَاءُ سَوْفَ يَصِلُونَ إِلَى الْمَرِّيخِ فِي الْعُقُودِ الْقَادِمَةِ', prefixType: 'سوف', timeType: 'بعيد' }
+        ];
+        
+        let currentGame1Question = 0;
+        let currentGame2Question = 0;
+        
+        // إنشاء نسخ مختلطة من الأسئلة
+        let shuffledGame1Questions = shuffleArray(game1Questions);
+        let shuffledGame2Questions = shuffleArray(game2Questions);
+        
+        function switchTab(tabNum) {
+            currentTab = tabNum;
+            
+            document.querySelectorAll('.tab').forEach((tab, index) => {
+                tab.classList.toggle('active', index + 1 === tabNum);
+            });
+            
+            document.querySelectorAll('.game-section').forEach((section, index) => {
+                section.classList.toggle('active', index + 1 === tabNum);
+            });
+            
+            updateRules();
+        }
+        
+        function updateRules() {
+            const rulesContent = document.getElementById('rules-content');
+            
+            if (currentTab === 1) {
+                rulesContent.innerHTML = `
+                    <ul>
+                        <li><strong>جمع المذكر السالم:</strong> يُجمع بإضافة (ون) في حالة الرفع أو (ين) في حالتي النصب والجر</li>
+                        <li><strong>مثال:</strong> مُعَلِّمٌ → مُعَلِّمُونَ (رفع) / مُعَلِّمِينَ (نصب وجر)</li>
+                        <li><strong>شروطه:</strong> أن يكون علماً لمذكر عاقل أو صفة لمذكر عاقل</li>
+                        <li><strong>يُحذف نون الجمع:</strong> عند الإضافة (مُعَلِّمُو الْمَدْرَسَةِ)</li>
+                        <li><strong>أمثلة أخرى:</strong> طَالِبٌ → طَالِبُونَ، صَادِقٌ → صَادِقِينَ</li>
+                    </ul>
+                `;
+            } else {
+                rulesContent.innerHTML = `
+                    <ul>
+                        <li><strong>حروف الاستقبال:</strong> هي (س - سوف) وتدخل على الفعل المضارع لتحوله إلى المستقبل</li>
+                        <li><strong>السين (س):</strong> تدل على المستقبل القريب وتتصل بالفعل مباشرة (سَيَذْهَبُ)</li>
+                        <li><strong>أمثلة المستقبل القريب:</strong> الْآنَ، بَعْدَ قَلِيلٍ، غَداً، هَذَا الْمَسَاءَ، الْيَوْمَ</li>
+                        <li><strong>سوف:</strong> تدل على المستقبل البعيد وتُكتب منفصلة عن الفعل (سَوْفَ يَذْهَبُ)</li>
+                        <li><strong>أمثلة المستقبل البعيد:</strong> فِي الْمُسْتَقْبَلِ، الْعَامَ الْقَادِمَ، بَعْدَ سَنَوَاتٍ، فِي الْقُرُونِ الْقَادِمَةِ</li>
+                        <li><strong>مقارنة:</strong> سَيَذْهَبُ غَداً (قريب) / سَوْفَ يَذْهَبُ فِي الْمُسْتَقْبَلِ (بعيد)</li>
+                    </ul>
+                `;
+            }
+        }
+        
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+        
+        function loadGame1Question() {
+            const question = shuffledGame1Questions[currentGame1Question];
+            const questionText = document.getElementById('game1-question');
+            const wordDisplay = document.getElementById('game1-word');
+            const input = document.getElementById('game1-input');
+            const feedback = document.getElementById('game1-feedback');
+            
+            if (question.type === 'singular') {
+                questionText.textContent = 'حول الكلمة من المفرد إلى الجمع:';
+            } else {
+                questionText.textContent = 'حول الكلمة من الجمع إلى المفرد:';
+            }
+            
+            wordDisplay.textContent = question.word;
+            input.value = '';
+            feedback.classList.remove('show', 'correct', 'wrong');
+        }
+        
+        function checkGame1Answer() {
+            const question = shuffledGame1Questions[currentGame1Question];
+            const input = document.getElementById('game1-input');
+            const feedback = document.getElementById('game1-feedback');
+            const userAnswer = input.value.trim();
+            
+            if (!userAnswer) {
+                feedback.textContent = '⚠️ الرجاء كتابة إجابة';
+                feedback.classList.add('show', 'wrong');
+                return;
+            }
+            
+            // إزالة التشكيل من الإجابة المدخلة والإجابات الصحيحة للمقارنة
+            const removeHarakat = (text) => {
+                return text.replace(/[\u064B-\u0652]/g, '');
+            };
+            
+            const userAnswerNoHarakat = removeHarakat(userAnswer);
+            const correctAnswerNoHarakat = removeHarakat(question.answer);
+            const correctAnswerAltNoHarakat = question.answerAlt ? removeHarakat(question.answerAlt) : null;
+            
+            const isCorrect = userAnswerNoHarakat === correctAnswerNoHarakat || 
+                            (correctAnswerAltNoHarakat && userAnswerNoHarakat === correctAnswerAltNoHarakat);
+            
+            if (isCorrect) {
+                score += 10;
+                correct++;
+                feedback.textContent = '✅ إجابة صحيحة! ممتاز!';
+                feedback.classList.add('show', 'correct');
+            } else {
+                feedback.textContent = `❌ إجابة خاطئة. الإجابة الصحيحة: ${question.answer}${question.answerAlt ? ' أو ' + question.answerAlt : ''}`;
+                feedback.classList.add('show', 'wrong');
+            }
+            
+            updateScore();
+            
+            setTimeout(() => {
+                currentGame1Question = (currentGame1Question + 1) % shuffledGame1Questions.length;
+                questionNum++;
+                document.getElementById('question-num').textContent = questionNum;
+                loadGame1Question();
+            }, 3000);
+        }
+        
+        function loadGame2Question() {
+            const question = shuffledGame2Questions[currentGame2Question];
+            const sentenceDisplay = document.getElementById('game2-sentence');
+            const feedback = document.getElementById('game2-feedback');
+            
+            sentenceDisplay.textContent = question.sentence;
+            feedback.classList.remove('show', 'correct', 'wrong');
+            
+            document.querySelectorAll('#game2-options .option-btn').forEach(btn => {
+                btn.classList.remove('correct', 'wrong');
+                btn.disabled = false;
+            });
+        }
+        
+        function checkGame2Answer(selectedPrefix) {
+            const question = shuffledGame2Questions[currentGame2Question];
+            const feedback = document.getElementById('game2-feedback');
+            const buttons = document.querySelectorAll('#game2-options .option-btn');
+            
+            buttons.forEach(btn => btn.disabled = true);
+            
+            if (selectedPrefix === question.prefixType) {
+                score += 10;
+                correct++;
+                feedback.textContent = `✅ إجابة صحيحة! ${question.answer}`;
+                feedback.classList.add('show', 'correct');
+                
+                buttons.forEach(btn => {
+                    if (btn.textContent.includes(selectedPrefix)) {
+                        btn.classList.add('correct');
+                    }
+                });
+            } else {
+                feedback.textContent = `❌ إجابة خاطئة. الإجابة الصحيحة: ${question.answer}`;
+                feedback.classList.add('show', 'wrong');
+                
+                buttons.forEach(btn => {
+                    if (btn.textContent.includes(selectedPrefix)) {
+                        btn.classList.add('wrong');
+                    } else {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+            
+            updateScore();
+            
+            setTimeout(() => {
+                currentGame2Question = (currentGame2Question + 1) % shuffledGame2Questions.length;
+                questionNum++;
+                document.getElementById('question-num').textContent = questionNum;
+                loadGame2Question();
+            }, 3000);
+        }
+        
+        function updateScore() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('correct').textContent = correct;
+        }
+        
+        // Initialize
+        loadGame1Question();
+        loadGame2Question();
+        updateRules();
+        
+        // Enter key support for Game 1
+        document.getElementById('game1-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkGame1Answer();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99415694e1413345',t:'MTc2MTM5MTM2OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
